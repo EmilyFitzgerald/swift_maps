@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <title>pydeck</title>
+        <script src="https://api.tiles.mapbox.com/mapbox-gl-js/v1.13.0/mapbox-gl.js"></script>
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css" />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" />
+    <script src='https://cdn.jsdelivr.net/npm/@deck.gl/jupyter-widget@~9.0.*/dist/index.js'></script>
+    <style>
+    body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+#deck-container {
+  width: 100vw;
+  height: 100vh;
+}
+
+#deck-container canvas {
+  z-index: 1;
+  background: none;
+}
+    </style>
+  </head>
+  <body>
+     <h1 style="text-align:center;">Taylor Swift Eras Tour - Tour Flights</h1>
+     <p style="text-align:center;"><b>Flights show travel to and from tour locations, from June 2023</b> - Misses shows in Glendale, Arizona; Las Vegas, Nevada; Arlington, Texas
+      Tampa, Florida; <br/>Houston, Texas; Atlanta, Georgia;Nashville, Tennessee; Philadelphia, Pennsylvania;
+    Foxborough, Massachusetts; East Rutherford, New Jersey.</p>
+    <div style="
+  position:absolute;
+  top:70px;
+  right:20px;
+  background:rgba(0,0,0,0.6); /* semi-transparent black */
+  padding:10px;
+  border:1px solid #444;
+  border-radius:8px;
+  font-family:sans-serif;
+  font-size:14px;
+  color:white;
+  box-shadow:0 2px 6px rgba(0,0,0,0.5);
+">
+  <div style="display:flex; align-items:center; margin-bottom:5px;">
+    <div style="width:20px; height:20px; background:#521c9e; margin-right:8px;"></div>
+    Departure From
+  </div>
+  <div style="display:flex; align-items:center;">
+    <div style="width:20px; height:20px; background:#178a7c; margin-right:8px;"></div>
+    Travel to
+  </div>
+</div>
+    <div id="deck-container">
+    </div>
+  </body>
+  <script>
+    const container = document.getElementById('deck-container');
+    const jsonInput = {
+  "initialViewState": {
+    "bearing": 0,
+    "latitude": 0,
+    "longitude": 0,
+    "pitch": 80,
+    "zoom": 1.2
+  },
+  "layers": [
+    {
+      "@@type": "ArcLayer",
+      "autoHighlight": true,
+      "data": [
+        {
+          "arrival": "Chicago, Illinois, US.",
+          "arrival_lat": 41.88325,
+          "arrival_long": -87.6323879,
+          "date": "2/6/2023",
+          "departure": "Nashville, Tennessee, US.",
+          "departure_lat": 36.1626638,
+          "departure_long": -86.7816016
+        },
+        {
+          "arrival": "Chicago, Illinois, US.",
+          "arrival_lat": 41.88325,
+          "arrival_long": -87.6323879,
+          "date": "2/6/2023",
+          "departure": "Morristown, New Jersey, US.",
+          "departure_lat": 40.7922983,
+          "departure_long": -74.4763123
+        },
+        {
+          "arrival": "Nashville, Tennessee, US.",
+          "arrival_lat": 36.1626638,
+          "arrival_long": -86.7816016,
+          "date": "5/6/2023",
+          "departure": "Chicago, Illinois, US.",
+          "departure_lat": 41.88325,
+          "departure_long": -87.6323879
+        },
+        {
+          "arrival": "Detroit, Michigan, US.",
+          "arrival_lat": 42.32971819999999,
+          "arrival_long": -83.0424533,
+          "date": "9/6/2023",
+          "departure": "Nashville, Tennessee, US.",
+          "departure_lat": 36.1626638,
+          "departure_long": -86.7816016
+        },
+        {
+          "arrival": "Nashville, Tennessee, US.",
+          "arrival_lat": 36.1626638,
+          "arrival_long": -86.7816016,
+          "date": "11/6/2023",
+          "departure": "Detroit, Michigan, US.",
+          "departure_lat": 42.32971819999999,
+          "departure_long": -83.0424533
+        },
+        {
+          "arrival": "Pittsburgh, Pennsylvania, US.",
+          "arrival_lat": 40.4386612,
+          "arrival_long": -79.99723519999999,
+          "date": "16/6/2023",
+          "departure": "Nashville, Tennessee, US.",
+          "departure_lat": 36.1626638,
+          "departure_long": -86.7816016
+        },
+        {
+          "arrival": "Pittsburgh, Pennsylvania, US.",
+          "arrival_lat": 40.4386612,
+          "arrival_long": -79.99723519999999,
+          "date": "17/6/2023",
+          "departure": "Nashville, Tennessee, US.",
+          "departure_lat": 36.1626638,
+          "departure_long": -86.7816016
+        },
+        {
+          "arrival": "Morristown, New Jersey, US.",
+          "arrival_lat": 40.7922983,
+          "arrival_long": -74.4763123,
+          "date": "18/6/2023",
+          "departure": "Pittsburgh, Pennsylvania, US.",
+          "departure_lat": 40.4386612,
+          "departure_long": -79.99723519999999
+        },
+        {
+          "arrival": "Nashville, Tennessee, US.",
+          "arrival_lat": 36.1626638,
+          "arrival_long": -86.7816016,
+          "date": "18/6/2023",
+          "departure": "Pittsburgh, Pennsylvania, US.",
+          "departure_lat": 40.4386612,
+          "departure_long": -79.99723519999999
+        },
+        {
+          "arrival": "Morristown, New Jersey, US.",
+          "arrival_lat": 40.7922983,
+          "arrival_long": -74.4763123,
+          "date": "25/6/2023",
+          "departure": "Minneapolis, Minnesota, US.",
+          "departure_lat": 44.977753,
+          "departure_long": -93.2650108
+        },
+        {
+          "arrival": "Nashville, Tennessee, US.",
+          "arrival_lat": 36.1626638,
+          "arrival_long": -86.7816016,
+          "date": "25/6/2023",
+          "departure": "Minneapolis, Minnesota, US.",
+          "departure_lat": 44.977753,
+          "departure_long": -93.2650108
+        },
+        {
+          "arrival": "Cincinnati, Ohio, US.",
+          "arrival_lat": 39.1031182,
+          "arrival_long": -84.5120196,
+          "date": "30/6/2023",
+          "departure": "Morristown, New Jersey, US.",
+          "departure_lat": 40.7922983,
+          "departure_long": -74.4763123
+        },
+        {
+          "arrival": "Cincinnati, Ohio, US.",
+          "arrival_lat": 39.1031182,
+          "arrival_long": -84.5120196,
+          "date": "30/6/2023",
+          "departure": "Nashville, Tennessee, US.",
+          "departure_lat": 36.1626638,
+          "departure_long": -86.7816016
+        },
+        {
+          "arrival": "Groton, Connecticut, US.",
+          "arrival_lat": 41.3481528,
+          "arrival_long": -72.07866299999999,
+          "date": "2/7/2023",
+          "departure": "Cincinnati, Ohio, US.",
+          "departure_lat": 39.1031182,
+          "departure_long": -84.5120196
+        },
+        {
+          "arrival": "Nashville, Tennessee, US.",
+          "arrival_lat": 36.1626638,
+          "arrival_long": -86.7816016,
+          "date": "2/7/2023",
+          "departure": "Cincinnati, Ohio, US.",
+          "departure_lat": 39.1031182,
+          "departure_long": -84.5120196
+        },
+        {
+          "arrival": "Kansas City, Missouri, US.",
+          "arrival_lat": 39.0997265,
+          "arrival_long": -94.5785667,
+          "date": "7/7/2023",
+          "departure": "Nashville, Tennessee, US.",
+          "departure_lat": 36.1626638,
+          "departure_long": -86.7816016
+        },
+        {
+          "arrival": "Kansas City, Missouri, US.",
+          "arrival_lat": 39.0997265,
+          "arrival_long": -94.5785667,
+          "date": "7/7/2023",
+          "departure": "Groton, Connecticut, US.",
+          "departure_lat": 41.3481528,
+          "departure_long": -72.07866299999999
+        },
+        {
+          "arrival": "Burbank, California, US.",
+          "arrival_lat": 34.1820605,
+          "arrival_long": -118.3074827,
+          "date": "7/7/2023",
+          "departure": "Kansas City, Missouri, US.",
+          "departure_lat": 39.0997265,
+          "departure_long": -94.5785667
+        },
+        {
+          "arrival": "Kansas City, Missouri, US.",
+          "arrival_lat": 39.0997265,
+          "arrival_long": -94.5785667,
+          "date": "8/7/2023",
+          "departure": "Burbank, California, US.",
+          "departure_lat": 34.1820605,
+          "departure_long": -118.3074827
+        },
+        {
+          "arrival": "Nashville, Tennessee, US.",
+          "arrival_lat": 36.1626638,
+          "arrival_long": -86.7816016,
+          "date": "9/7/2023",
+          "departure": "Kansas City, Missouri, US.",
+          "departure_lat": 39.0997265,
+          "departure_long": -94.5785667
+        },
+        {
+          "arrival": "White Plains, New York, US.",
+          "arrival_lat": 41.0332209,
+          "arrival_long": -73.7650415,
+          "date": "9/7/2023",
+          "departure": "Kansas City, Missouri, US.",
+          "departure_lat": 39.0997265,
+          "departure_long": -94.5785667
+        },
+        {
+          "arrival": "Denver, Colorado, US.",
+          "arrival_lat": 39.7392358,
+          "arrival_long": -104.990251,
+          "date": "14/7/2023",
+          "departure": "Nashville, Tennessee, US.",
+          "departure_lat": 36.1626638,
+          "departure_long": -86.7816016
+        },
+        {
+          "arrival": "Nashville, Tennessee, US.",
+          "arrival_lat": 36.1626638,
+          "arrival_long": -86.7816016,
+          "date": "16/7/2023",
+          "departure": "Denver, Colorado, US.",
+          "departure_lat": 39.7392358,
+          "departure_long": -104.990251
+        },
+        {
+          "arrival": "San Jose, California, US.",
+          "arrival_lat": 37.33874,
+          "arrival_long": -121.8852525,
+          "date": "28/7/2023",
+          "departure": "Nashville, Tennessee, US.",
+          "departure_lat": 36.1626638,
+          "departure_long": -86.7816016
+        },
+        {
+          "arrival": "San Jose, California, US.",
+          "arrival_lat": 37.33874,
+          "arrival_long": -121.8852525,
+          "date": "28/7/2023",
+          "departure": "Burbank, California, US.",
+          "departure_lat": 34.1820605,
+          "departure_long": -118.3074827
+        },
+        {
+          "arrival": "Burbank, California, US.",
+          "arrival_lat": 34.1820605,
+          "arrival_long": -118.3074827,
+          "date": "30/7/2023",
+          "departure": "San Jose, California, US.",
+          "departure_lat": 37.33874,
+          "departure_long": -121.8852525
+        },
+        {
+          "arrival": "Nashville, Tennessee, US.",
+          "arrival_lat": 36.1626638,
+          "arrival_long": -86.7816016,
+          "date": "30/7/2023",
+          "departure": "San Jose, California, US.",
+          "departure_lat": 37.33874,
+          "departure_long": -121.8852525
+        },
+        {
+          "arrival": "Burbank, California, US.",
+          "arrival_lat": 34.1820605,
+          "arrival_long": -118.3074827,
+          "date": "2/8/2023",
+          "departure": "Nashville, Tennessee, US.",
+          "departure_lat": 36.1626638,
+          "departure_long": -86.7816016
+        },
+        {
+          "arrival": "Nashville, Tennessee, US.",
+          "arrival_lat": 36.1626638,
+          "arrival_long": -86.7816016,
+          "date": "11/8/2023",
+          "departure": "Burbank, California, US.",
+          "departure_lat": 34.1820605,
+          "departure_long": -118.3074827
+        },
+        {
+          "arrival": "Groton, Connecticut, US.",
+          "arrival_lat": 41.3481528,
+          "arrival_long": -72.07866299999999,
+          "date": "11/8/2023",
+          "departure": "Burbank, California, US.",
+          "departure_lat": 34.1820605,
+          "departure_long": -118.3074827
+        },
+        {
+          "arrival": " Ciudad de Toluca, M\u00e9xico",
+          "arrival_lat": 19.2826098,
+          "arrival_long": -99.6556653,
+          "date": "24/8/2023",
+          "departure": "Nashville, Tennessee, US.",
+          "departure_lat": 36.1626638,
+          "departure_long": -86.7816016
+        },
+        {
+          "arrival": " Ciudad de Toluca, M\u00e9xico",
+          "arrival_lat": 19.2826098,
+          "arrival_long": -99.6556653,
+          "date": "26/8/2023",
+          "departure": "Nashville, Tennessee, US.",
+          "departure_lat": 36.1626638,
+          "departure_long": -86.7816016
+        },
+        {
+          "arrival": "Nashville, Tennessee, US.",
+          "arrival_lat": 36.1626638,
+          "arrival_long": -86.7816016,
+          "date": "28/8/2023",
+          "departure": " Ciudad de Toluca, M\u00e9xico",
+          "departure_lat": 19.2826098,
+          "departure_long": -99.6556653
+        },
+        {
+          "arrival": "Buenos Aires (Ezeiza), Buenos Aires Province, AR.",
+          "arrival_lat": -34.8533627,
+          "arrival_long": -58.52120670000001,
+          "date": "8/11/2023",
+          "departure": "West Palm Beach, Florida, US.",
+          "departure_lat": 26.7144532,
+          "departure_long": -80.0549456
+        },
+        {
+          "arrival": "West Palm Beach, Florida, US.",
+          "arrival_lat": 26.7144532,
+          "arrival_long": -80.0549456,
+          "date": "13/11/2023",
+          "departure": "Buenos Aires (Ezeiza), Buenos Aires Province, AR.",
+          "departure_lat": -34.8533627,
+          "departure_long": -58.52120670000001
+        },
+        {
+          "arrival": "Morristown, New Jersey, US.",
+          "arrival_lat": 40.7922983,
+          "arrival_long": -74.4763123,
+          "date": "13/11/2023",
+          "departure": "West Palm Beach, Florida, US.",
+          "departure_lat": 26.7144532,
+          "departure_long": -80.0549456
+        },
+        {
+          "arrival": "Rio De Janeiro, Rio de Janeiro, BR.",
+          "arrival_lat": -22.9068467,
+          "arrival_long": -43.1728965,
+          "date": "16/11/2023",
+          "departure": "Morristown, New Jersey, US.",
+          "departure_lat": 40.7922983,
+          "departure_long": -74.4763123
+        },
+        {
+          "arrival": "S\u00e3o Paulo, BR.",
+          "arrival_lat": -23.5557714,
+          "arrival_long": -46.6395571,
+          "date": "21/11/2023",
+          "departure": "Rio De Janeiro, Rio de Janeiro, BR.",
+          "departure_lat": -22.9068467,
+          "departure_long": -43.1728965
+        },
+        {
+          "arrival": "Tampa, Florida, US.",
+          "arrival_lat": 27.9516896,
+          "arrival_long": -82.45875269999999,
+          "date": "27/11/2023",
+          "departure": "Nashville, Tennessee, US.",
+          "departure_lat": 36.1626638,
+          "departure_long": -86.7816016
+        },
+        {
+          "arrival": "Tampa, Florida, US.",
+          "arrival_lat": 27.9516896,
+          "arrival_long": -82.45875269999999,
+          "date": "27/11/2023",
+          "departure": "S\u00e3o Paulo, BR.",
+          "departure_lat": -23.5557714,
+          "departure_long": -46.6395571
+        },
+        {
+          "arrival": "Honolulu, Hawaii, US",
+          "arrival_lat": 21.3098845,
+          "arrival_long": -157.8581401,
+          "date": "5/2/2024",
+          "departure": "Burbank, California, US.",
+          "departure_lat": 34.1820605,
+          "departure_long": -118.3074827
+        },
+        {
+          "arrival": "Tokyo, Japan",
+          "arrival_lat": 35.6764225,
+          "arrival_long": 139.650027,
+          "date": "5/2/2024",
+          "departure": "Honolulu, Hawaii, US",
+          "departure_lat": 21.3098845,
+          "departure_long": -157.8581401
+        },
+        {
+          "arrival": "Burbank, California, US.",
+          "arrival_lat": 34.1820605,
+          "arrival_long": -118.3074827,
+          "date": "9/2/2024",
+          "departure": "Honolulu, Hawaii, US",
+          "departure_lat": 21.3098845,
+          "departure_long": -157.8581401
+        },
+        {
+          "arrival": "Las Vegas, Nevada, US.",
+          "arrival_lat": 36.171563,
+          "arrival_long": -115.1391009,
+          "date": "11/2/2024",
+          "departure": "Burbank, California, US.",
+          "departure_lat": 34.1820605,
+          "departure_long": -118.3074827
+        },
+        {
+          "arrival": "Honolulu, Hawaii, US",
+          "arrival_lat": 21.3098845,
+          "arrival_long": -157.8581401,
+          "date": "14/2/2024",
+          "departure": "Burbank, California, US.",
+          "departure_lat": 34.1820605,
+          "departure_long": -118.3074827
+        },
+        {
+          "arrival": "Melbourne, Victoria, Australia",
+          "arrival_lat": -37.8136276,
+          "arrival_long": 144.9630576,
+          "date": "15/2/2024",
+          "departure": "Honolulu, Hawaii, US",
+          "departure_lat": 21.3098845,
+          "departure_long": -157.8581401
+        },
+        {
+          "arrival": "Sydney, New South Wales, Australia",
+          "arrival_lat": -33.8727409,
+          "arrival_long": 151.2057136,
+          "date": "19/2/2024",
+          "departure": "Melbourne, Victoria, Australia",
+          "departure_lat": -37.8136276,
+          "departure_long": 144.9630576
+        },
+        {
+          "arrival": "Singapore",
+          "arrival_lat": 1.352083,
+          "arrival_long": 103.819836,
+          "date": "27/2/2024",
+          "departure": "Sydney, New South Wales, Australia",
+          "departure_lat": -33.8727409,
+          "departure_long": 151.2057136
+        },
+        {
+          "arrival": "Hawaii, US.",
+          "arrival_lat": 19.8986819,
+          "arrival_long": -155.6658568,
+          "date": "10/3/2024",
+          "departure": "Singapore",
+          "departure_lat": 1.352083,
+          "departure_long": 103.819836
+        },
+        {
+          "arrival": "Los Angeles, California, US.",
+          "arrival_lat": 34.0549076,
+          "arrival_long": -118.242643,
+          "date": "10/3/2024",
+          "departure": "Hawaii, US.",
+          "departure_lat": 19.8986819,
+          "departure_long": -155.6658568
+        },
+        {
+          "arrival": "London, England, United Kingdom.",
+          "arrival_lat": 51.5072178,
+          "arrival_long": -0.1275862,
+          "date": "4/5/2024",
+          "departure": "Kansas City, Missouri, US.",
+          "departure_lat": 39.0997265,
+          "departure_long": -94.5785667
+        },
+        {
+          "arrival": "Paris, \u00cele-de-France, France.",
+          "arrival_lat": 48.8499198,
+          "arrival_long": 2.6370411,
+          "date": "4/5/2024",
+          "departure": "London, England, United Kingdom.",
+          "departure_lat": 51.5072178,
+          "departure_long": -0.1275862
+        },
+        {
+          "arrival": "Nashville, Tennessee, US.",
+          "arrival_lat": 36.1626638,
+          "arrival_long": -86.7816016,
+          "date": "13/5/2024",
+          "departure": "Paris, \u00cele-de-France, France.",
+          "departure_lat": 48.8499198,
+          "departure_long": 2.6370411
+        },
+        {
+          "arrival": "London, England, United Kingdom.",
+          "arrival_lat": 51.5072178,
+          "arrival_long": -0.1275862,
+          "date": "16/5/2024",
+          "departure": "Warwick, Rhode Island, US.",
+          "departure_lat": 41.7001009,
+          "departure_long": -71.4161671
+        },
+        {
+          "arrival": "Stockholm, Stockholms l\u00e4n, Sweden.",
+          "arrival_lat": 59.3327036,
+          "arrival_long": 18.0656255,
+          "date": "17/5/2024",
+          "departure": "London, England, United Kingdom.",
+          "departure_lat": 51.5072178,
+          "departure_long": -0.1275862
+        },
+        {
+          "arrival": "Ibiza",
+          "arrival_lat": 39.0200099,
+          "arrival_long": 1.4821482,
+          "date": "20/5/2024",
+          "departure": "Stockholm, Stockholms l\u00e4n, Sweden.",
+          "departure_lat": 59.3327036,
+          "departure_long": 18.0656255
+        },
+        {
+          "arrival": "Lisbon, Portugal",
+          "arrival_lat": 38.7222524,
+          "arrival_long": -9.1393366,
+          "date": "24/5/2024",
+          "departure": "Ibiza, Spain",
+          "departure_lat": 39.0200099,
+          "departure_long": 1.4821482
+        },
+        {
+          "arrival": "London, England, United Kingdom.",
+          "arrival_lat": 51.5072178,
+          "arrival_long": -0.1275862,
+          "date": "25/5/2024",
+          "departure": "Lisbon, Portugal",
+          "departure_lat": 38.7222524,
+          "departure_long": -9.1393366
+        },
+        {
+          "arrival": "Madrid, Spain",
+          "arrival_lat": 40.41672790000001,
+          "arrival_long": -3.7032905,
+          "date": "29/5/2024",
+          "departure": "London, England, United Kingdom.",
+          "departure_lat": 51.5072178,
+          "departure_long": -0.1275862
+        },
+        {
+          "arrival": "London, England, United Kingdom.",
+          "arrival_lat": 51.5072178,
+          "arrival_long": -0.1275862,
+          "date": "30/5/2025",
+          "departure": "Madrid, Spain",
+          "departure_lat": 40.41672790000001,
+          "departure_long": -3.7032905
+        },
+        {
+          "arrival": "Lyon, France",
+          "arrival_lat": 45.764043,
+          "arrival_long": 4.835659,
+          "date": "2/5/2024",
+          "departure": "London, England, United Kingdom.",
+          "departure_lat": 51.5072178,
+          "departure_long": -0.1275862
+        },
+        {
+          "arrival": "London, England, United Kingdom.",
+          "arrival_lat": 51.5072178,
+          "arrival_long": -0.1275862,
+          "date": "13/5/2024",
+          "departure": "Lyon, France",
+          "departure_lat": 45.764043,
+          "departure_long": 4.835659
+        },
+        {
+          "arrival": "Edinburgh, Scotland",
+          "arrival_lat": 55.953252,
+          "arrival_long": -3.188267,
+          "date": "7/6/2024",
+          "departure": "London, England, United Kingdom.",
+          "departure_lat": 51.5072178,
+          "departure_long": -0.1275862
+        },
+        {
+          "arrival": "London, England, United Kingdom.",
+          "arrival_lat": 51.5072178,
+          "arrival_long": -0.1275862,
+          "date": "9/6/2024",
+          "departure": "Edinburgh, Scotland",
+          "departure_lat": 55.953252,
+          "departure_long": -3.188267
+        },
+        {
+          "arrival": "Liverpool, England",
+          "arrival_lat": 53.4083714,
+          "arrival_long": -2.9915726,
+          "date": "13/6/2024",
+          "departure": "London, England, United Kingdom.",
+          "departure_lat": 51.5072178,
+          "departure_long": -0.1275862
+        },
+        {
+          "arrival": "London, England, United Kingdom.",
+          "arrival_lat": 51.5072178,
+          "arrival_long": -0.1275862,
+          "date": "15/6/2024",
+          "departure": "Liverpool, England",
+          "departure_lat": 53.4083714,
+          "departure_long": -2.9915726
+        },
+        {
+          "arrival": "Cardiff, Wales",
+          "arrival_lat": 51.483707,
+          "arrival_long": -3.1680962,
+          "date": "18/6/2024",
+          "departure": "London, England, United Kingdom.",
+          "departure_lat": 51.5072178,
+          "departure_long": -0.1275862
+        },
+        {
+          "arrival": "London, England, United Kingdom.",
+          "arrival_lat": 51.5072178,
+          "arrival_long": -0.1275862,
+          "date": "19/6/2024",
+          "departure": "Cardiff, Wales",
+          "departure_lat": 51.483707,
+          "departure_long": -3.1680962
+        },
+        {
+          "arrival": "London, England, United Kingdom.",
+          "arrival_lat": 51.5072178,
+          "arrival_long": -0.1275862,
+          "date": "19/6/2024",
+          "departure": "Warwick, Rhode Island, US.",
+          "departure_lat": 41.7001009,
+          "departure_long": -71.4161671
+        },
+        {
+          "arrival": "Dublin, County Dublin, Ireland.",
+          "arrival_lat": 53.3302033,
+          "arrival_long": -6.310565599999999,
+          "date": "28/6/2024",
+          "departure": "London, England, United Kingdom.",
+          "departure_lat": 51.5072178,
+          "departure_long": -0.1275862
+        },
+        {
+          "arrival": "Warwick, Rhode Island, US.",
+          "arrival_lat": 41.7001009,
+          "arrival_long": -71.4161671,
+          "date": "29/6/2024",
+          "departure": "Dublin, County Dublin, Ireland.",
+          "departure_lat": 53.3302033,
+          "departure_long": -6.310565599999999
+        },
+        {
+          "arrival": "Nashville, Tennessee, US.",
+          "arrival_lat": 36.1626638,
+          "arrival_long": -86.7816016,
+          "date": "29/6/2024",
+          "departure": "Warwick, Rhode Island, US.",
+          "departure_lat": 41.7001009,
+          "departure_long": -71.4161671
+        },
+        {
+          "arrival": "London, England, United Kingdom.",
+          "arrival_lat": 51.5072178,
+          "arrival_long": -0.1275862,
+          "date": "2/7/2024",
+          "departure": "Dublin, County Dublin, Ireland.",
+          "departure_lat": 53.3302033,
+          "departure_long": -6.310565599999999
+        },
+        {
+          "arrival": "Amsterdam, Netherlands",
+          "arrival_lat": 52.3675734,
+          "arrival_long": 4.9041389,
+          "date": "4/7/2024",
+          "departure": "London, England, United Kingdom.",
+          "departure_lat": 51.5072178,
+          "departure_long": -0.1275862
+        },
+        {
+          "arrival": "London, England, United Kingdom.",
+          "arrival_lat": 51.5072178,
+          "arrival_long": -0.1275862,
+          "date": "7/7/2024",
+          "departure": "Amsterdam, Netherlands",
+          "departure_lat": 52.3675734,
+          "departure_long": 4.9041389
+        },
+        {
+          "arrival": "Zurich, Switzerland",
+          "arrival_lat": 47.3768866,
+          "arrival_long": 8.541694,
+          "date": "9/7/2024",
+          "departure": "London, England, United Kingdom.",
+          "departure_lat": 51.5072178,
+          "departure_long": -0.1275862
+        },
+        {
+          "arrival": "Milan, Italy",
+          "arrival_lat": 45.468503,
+          "arrival_long": 9.1824027,
+          "date": "13/7/2024",
+          "departure": "Zurich, Switzerland",
+          "departure_lat": 47.3768866,
+          "departure_long": 8.541694
+        },
+        {
+          "arrival": "London, England, United Kingdom.",
+          "arrival_lat": 51.5072178,
+          "arrival_long": -0.1275862,
+          "date": "15/7/2024",
+          "departure": "Milan, Italy",
+          "departure_lat": 45.468503,
+          "departure_long": 9.1824027
+        },
+        {
+          "arrival": "Dusseldorf, Germany",
+          "arrival_lat": 51.2230411,
+          "arrival_long": 6.7824545,
+          "date": "17/7/2024",
+          "departure": "London, England, United Kingdom.",
+          "departure_lat": 51.5072178,
+          "departure_long": -0.1275862
+        },
+        {
+          "arrival": "London, England, United Kingdom.",
+          "arrival_lat": 51.5072178,
+          "arrival_long": -0.1275862,
+          "date": "19/7/2024",
+          "departure": "Dusseldorf, Germany",
+          "departure_lat": 51.2230411,
+          "departure_long": 6.7824545
+        },
+        {
+          "arrival": "Hamburg, Germany",
+          "arrival_lat": 53.5488282,
+          "arrival_long": 9.9871703,
+          "date": "23/7/2024",
+          "departure": "London, England, United Kingdom.",
+          "departure_lat": 51.5072178,
+          "departure_long": -0.1275862
+        },
+        {
+          "arrival": "Munich, Germany",
+          "arrival_lat": 48.1351253,
+          "arrival_long": 11.5819806,
+          "date": "27/7/2024",
+          "departure": "Hamburg, Germany",
+          "departure_lat": 53.5488282,
+          "departure_long": 9.9871703
+        },
+        {
+          "arrival": "London, England, United Kingdom.",
+          "arrival_lat": 51.5072178,
+          "arrival_long": -0.1275862,
+          "date": "29/7/2024",
+          "departure": "Munich, Germany",
+          "departure_lat": 48.1351253,
+          "departure_long": 11.5819806
+        },
+        {
+          "arrival": "Warsaw, Poland",
+          "arrival_lat": 52.2296756,
+          "arrival_long": 21.0122287,
+          "date": "1/8/2024",
+          "departure": "London, England, United Kingdom.",
+          "departure_lat": 51.5072178,
+          "departure_long": -0.1275862
+        },
+        {
+          "arrival": "London, England, United Kingdom.",
+          "arrival_lat": 51.5072178,
+          "arrival_long": -0.1275862,
+          "date": "4/8/2024",
+          "departure": "Warsaw, Poland",
+          "departure_lat": 52.2296756,
+          "departure_long": 21.0122287
+        },
+        {
+          "arrival": "London, England, United Kingdom.",
+          "arrival_lat": 51.5072178,
+          "arrival_long": -0.1275862,
+          "date": "14/8/2024",
+          "departure": "Nashville, Tennessee, US.",
+          "departure_lat": 36.1626638,
+          "departure_long": -86.7816016
+        },
+        {
+          "arrival": "Stockholm, Stockholms l\u00e4n, Sweden.",
+          "arrival_lat": 59.3327036,
+          "arrival_long": 18.0656255,
+          "date": "15/8/2024",
+          "departure": "London, England, United Kingdom.",
+          "departure_lat": 51.5072178,
+          "departure_long": -0.1275862
+        },
+        {
+          "arrival": "London, England, United Kingdom.",
+          "arrival_lat": 51.5072178,
+          "arrival_long": -0.1275862,
+          "date": "15/8/2024",
+          "departure": "Stockholm, Stockholms l\u00e4n, Sweden.",
+          "departure_lat": 59.3327036,
+          "departure_long": 18.0656255
+        },
+        {
+          "arrival": "Nashville, Tennessee, US.",
+          "arrival_lat": 36.1626638,
+          "arrival_long": -86.7816016,
+          "date": "21/8/2024",
+          "departure": "London, England, United Kingdom.",
+          "departure_lat": 51.5072178,
+          "departure_long": -0.1275862
+        },
+        {
+          "arrival": "Miami, Florida, US.",
+          "arrival_lat": 25.7616798,
+          "arrival_long": -80.1917902,
+          "date": "17/10/2024",
+          "departure": "Morristown, New Jersey, US.",
+          "departure_lat": 40.7922983,
+          "departure_long": -74.4763123
+        },
+        {
+          "arrival": "Nashville, Tennessee, US.",
+          "arrival_lat": 36.1626638,
+          "arrival_long": -86.7816016,
+          "date": "21/10/2024",
+          "departure": "Miami, Florida, US.",
+          "departure_lat": 25.7616798,
+          "departure_long": -80.1917902
+        },
+        {
+          "arrival": "New Orleans, Louisiana, US.",
+          "arrival_lat": 29.9508941,
+          "arrival_long": -90.0758356,
+          "date": "25/10/2024",
+          "departure": "Nashville, Tennessee, US.",
+          "departure_lat": 36.1626638,
+          "departure_long": -86.7816016
+        },
+        {
+          "arrival": "Nashville, Tennessee, US.",
+          "arrival_lat": 36.1626638,
+          "arrival_long": -86.7816016,
+          "date": "28/10/2024",
+          "departure": "New Orleans, Louisiana, US.",
+          "departure_lat": 29.9508941,
+          "departure_long": -90.0758356
+        },
+        {
+          "arrival": "Indianapolis, Indiana, US.",
+          "arrival_lat": 39.76909,
+          "arrival_long": -86.158018,
+          "date": "1/11/2024",
+          "departure": "Nashville, Tennessee, US.",
+          "departure_lat": 36.1626638,
+          "departure_long": -86.7816016
+        },
+        {
+          "arrival": "Kansas City, Missouri, US.",
+          "arrival_lat": 39.0997265,
+          "arrival_long": -94.5785667,
+          "date": "4/11/2024",
+          "departure": "Indianapolis, Indiana, US.",
+          "departure_lat": 39.76909,
+          "departure_long": -86.158018
+        },
+        {
+          "arrival": "Toronto, Ontario, Canada.",
+          "arrival_lat": 43.653226,
+          "arrival_long": -79.3831843,
+          "date": "14/11/2024",
+          "departure": "Morristown, New Jersey, US.",
+          "departure_lat": 40.7922983,
+          "departure_long": -74.4763123
+        },
+        {
+          "arrival": "Morristown, New Jersey, US.",
+          "arrival_lat": 40.7922983,
+          "arrival_long": -74.4763123,
+          "date": "17/11/2024",
+          "departure": "Toronto, Ontario, Canada.",
+          "departure_lat": 43.653226,
+          "departure_long": -79.3831843
+        },
+        {
+          "arrival": "Vancouver, British Columbia, Canada.",
+          "arrival_lat": 49.2827291,
+          "arrival_long": -123.1207375,
+          "date": "1/12/2024",
+          "departure": "Nashville, Tennessee, US.",
+          "departure_lat": 36.1626638,
+          "departure_long": -86.7816016
+        },
+        {
+          "arrival": "Nashville, Tennessee, US.",
+          "arrival_lat": 36.1626638,
+          "arrival_long": -86.7816016,
+          "date": "1/12/2024",
+          "departure": "Vancouver, British Columbia, Canada.",
+          "departure_lat": 49.2827291,
+          "departure_long": -123.1207375
+        },
+        {
+          "arrival": "Vancouver, British Columbia, Canada.",
+          "arrival_lat": 49.2827291,
+          "arrival_long": -123.1207375,
+          "date": "6/12/2024",
+          "departure": "Morristown, New Jersey, US.",
+          "departure_lat": 40.7922983,
+          "departure_long": -74.4763123
+        },
+        {
+          "arrival": "Kansas City, Missouri, US.",
+          "arrival_lat": 39.0997265,
+          "arrival_long": -94.5785667,
+          "date": "9/12/2024",
+          "departure": "Vancouver, British Columbia, Canada.",
+          "departure_lat": 49.2827291,
+          "departure_long": -123.1207375
+        }
+      ],
+      "getSourceColor": [
+        168,
+        50,
+        153
+      ],
+      "getSourcePosition": "@@=[departure_long, departure_lat]",
+      "getTargetColor": [
+        50,
+        101,
+        168
+      ],
+      "getTargetPosition": "@@=[arrival_long, arrival_lat]",
+      "getTilt": 15,
+      "getWidth": "@@=5",
+      "id": "eb892393-4f2d-41f9-aac6-61c0d6391345",
+      "pickable": true
+    }
+  ],
+  "mapProvider": "carto",
+  "mapStyle": "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",
+  "views": [
+    {
+      "@@type": "MapView",
+      "controller": true
+    }
+  ]
+};
+    const tooltip = {'html': '{date}<br />from {departure} (pink)<br />to {arrival} (blue)'};
+    const customLibraries = null;
+    const configuration = null;
+
+    const deckInstance = createDeck({
+                  container,
+      jsonInput,
+      tooltip,
+      customLibraries,
+      configuration
+    });
+
+  </script>
+</html>

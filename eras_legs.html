@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <title>pydeck</title>
+        <script src="https://api.tiles.mapbox.com/mapbox-gl-js/v1.13.0/mapbox-gl.js"></script>
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css" />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" />
+    <script src='https://cdn.jsdelivr.net/npm/@deck.gl/jupyter-widget@~9.0.*/dist/index.js'></script>
+    <style>
+    body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+#deck-container {
+  width: 100vw;
+  height: 100vh;
+}
+
+#deck-container canvas {
+  z-index: 1;
+  background: none;
+}
+    </style>
+  </head>
+  <body>
+    <h1 style="text-align:center;">Taylor Swift Eras Tour - Tour Legs</h1>
+    <div style="
+  position:absolute;
+  top:70px;
+  right:20px;
+  background:rgba(0,0,0,0.6); /* semi-transparent black */
+  padding:10px;
+  border:1px solid #444;
+  border-radius:8px;
+  font-family:sans-serif;
+  font-size:14px;
+  color:white;
+  box-shadow:0 2px 6px rgba(0,0,0,0.5);
+">
+  <div style="display:flex; align-items:center; margin-bottom:5px;">
+    <div style="width:20px; height:20px; background:#521c9e; margin-right:8px;"></div>
+    Departure From
+  </div>
+  <div style="display:flex; align-items:center;">
+    <div style="width:20px; height:20px; background:#178a7c; margin-right:8px;"></div>
+    Travel to
+  </div>
+</div>
+    <div id="deck-container">
+    </div>
+  </body>
+  <script>
+    const container = document.getElementById('deck-container');
+    const jsonInput = {
+  "initialViewState": {
+    "bearing": 0,
+    "latitude": 0,
+    "longitude": 0,
+    "pitch": 80,
+    "zoom": 1.2
+  },
+  "layers": [
+    {
+      "@@type": "ArcLayer",
+      "autoHighlight": true,
+      "data": [
+        {
+          "City": "Glendale",
+          "City Range": "17 March 2023 to 18 March 2023",
+          "Latitude": 33.5386523,
+          "Longitude": 247.8140134,
+          "Number shows": 2,
+          "Place": "Glendale, Arizona",
+          "Sequence": 1,
+          "original long": -112.1859866,
+          "original to long": -115.1391009,
+          "to_city": "Las Vegas",
+          "to_lat": 36.171563,
+          "to_long": 244.8608991,
+          "to_place": "Las Vegas, Nevada",
+          "to_range": "24 March 2023 to 25 March 2023"
+        },
+        {
+          "City": "Las Vegas",
+          "City Range": "24 March 2023 to 25 March 2023",
+          "Latitude": 36.171563,
+          "Longitude": 244.8608991,
+          "Number shows": 2,
+          "Place": "Las Vegas, Nevada",
+          "Sequence": 2,
+          "original long": -115.1391009,
+          "original to long": -97.1080656,
+          "to_city": "Arlington",
+          "to_lat": 32.735687,
+          "to_long": 262.8919344,
+          "to_place": "Arlington, Texas",
+          "to_range": "31 March 2023 to 02 April 2023"
+        },
+        {
+          "City": "Arlington",
+          "City Range": "31 March 2023 to 02 April 2023",
+          "Latitude": 32.735687,
+          "Longitude": 262.8919344,
+          "Number shows": 3,
+          "Place": "Arlington, Texas",
+          "Sequence": 3,
+          "original long": -97.1080656,
+          "original to long": -82.4587527,
+          "to_city": "Tampa",
+          "to_lat": 27.9516896,
+          "to_long": 277.5412473,
+          "to_place": "Tampa, Florida",
+          "to_range": "13 April 2023 to 15 April 2023"
+        },
+        {
+          "City": "Tampa",
+          "City Range": "13 April 2023 to 15 April 2023",
+          "Latitude": 27.9516896,
+          "Longitude": 277.5412473,
+          "Number shows": 3,
+          "Place": "Tampa, Florida",
+          "Sequence": 4,
+          "original long": -82.4587527,
+          "original to long": -95.3698028,
+          "to_city": "Houston",
+          "to_lat": 29.7604267,
+          "to_long": 264.6301972,
+          "to_place": "Houston, Texas",
+          "to_range": "21 April 2023 to 23 April 2023"
+        },
+        {
+          "City": "Houston",
+          "City Range": "21 April 2023 to 23 April 2023",
+          "Latitude": 29.7604267,
+          "Longitude": 264.6301972,
+          "Number shows": 3,
+          "Place": "Houston, Texas",
+          "Sequence": 5,
+          "original long": -95.3698028,
+          "original to long": -84.3876845,
+          "to_city": "Atlanta",
+          "to_lat": 33.748752,
+          "to_long": 275.6123155,
+          "to_place": "Atlanta, Georgia",
+          "to_range": "28 April 2023 to 30 April 2023"
+        },
+        {
+          "City": "Atlanta",
+          "City Range": "28 April 2023 to 30 April 2023",
+          "Latitude": 33.748752,
+          "Longitude": 275.6123155,
+          "Number shows": 3,
+          "Place": "Atlanta, Georgia",
+          "Sequence": 6,
+          "original long": -84.3876845,
+          "original to long": -86.7816016,
+          "to_city": "Nashville",
+          "to_lat": 36.1626638,
+          "to_long": 273.2183984,
+          "to_place": "Nashville, Tennessee",
+          "to_range": "05 May 2023 to 07 May 2023"
+        },
+        {
+          "City": "Nashville",
+          "City Range": "05 May 2023 to 07 May 2023",
+          "Latitude": 36.1626638,
+          "Longitude": 273.2183984,
+          "Number shows": 3,
+          "Place": "Nashville, Tennessee",
+          "Sequence": 7,
+          "original long": -86.7816016,
+          "original to long": -75.1652215,
+          "to_city": "Philadelphia",
+          "to_lat": 39.9525839,
+          "to_long": 284.8347785,
+          "to_place": "Philadelphia, Pennsylvania",
+          "to_range": "12 May 2023 to 14 May 2023"
+        },
+        {
+          "City": "Philadelphia",
+          "City Range": "12 May 2023 to 14 May 2023",
+          "Latitude": 39.9525839,
+          "Longitude": 284.8347785,
+          "Number shows": 3,
+          "Place": "Philadelphia, Pennsylvania",
+          "Sequence": 8,
+          "original long": -75.1652215,
+          "original to long": -71.2478251,
+          "to_city": "Foxborough",
+          "to_lat": 42.0653812,
+          "to_long": 288.7521749,
+          "to_place": "Foxborough, Massachusetts",
+          "to_range": "19 May 2023 to 21 May 2023"
+        },
+        {
+          "City": "Foxborough",
+          "City Range": "19 May 2023 to 21 May 2023",
+          "Latitude": 42.0653812,
+          "Longitude": 288.7521749,
+          "Number shows": 3,
+          "Place": "Foxborough, Massachusetts",
+          "Sequence": 9,
+          "original long": -71.2478251,
+          "original to long": -74.0970865,
+          "to_city": "East Rutherford",
+          "to_lat": 40.833989,
+          "to_long": 285.9029135,
+          "to_place": "East Rutherford, New Jersey",
+          "to_range": "26 May 2023 to 28 May 2023"
+        },
+        {
+          "City": "East Rutherford",
+          "City Range": "26 May 2023 to 28 May 2023",
+          "Latitude": 40.833989,
+          "Longitude": 285.9029135,
+          "Number shows": 1,
+          "Place": "East Rutherford, New Jersey",
+          "Sequence": 10,
+          "original long": -74.0970865,
+          "original to long": -74.0970865,
+          "to_city": "East Rutherford",
+          "to_lat": 40.833989,
+          "to_long": 285.9029135,
+          "to_place": "East Rutherford, New Jers\u0435y",
+          "to_range": "26 May 2023 to 28 May 2023"
+        },
+        {
+          "City": "East Rutherford",
+          "City Range": "26 May 2023 to 28 May 2023",
+          "Latitude": 40.833989,
+          "Longitude": 285.9029135,
+          "Number shows": 2,
+          "Place": "East Rutherford, New Jers\u0435y",
+          "Sequence": 11,
+          "original long": -74.0970865,
+          "original to long": -87.6297982,
+          "to_city": "Chicago",
+          "to_lat": 41.8781136,
+          "to_long": 272.3702018,
+          "to_place": "Chicago, Illinois",
+          "to_range": "02 June 2023 to 04 June 2023"
+        },
+        {
+          "City": "Chicago",
+          "City Range": "02 June 2023 to 04 June 2023",
+          "Latitude": 41.8781136,
+          "Longitude": 272.3702018,
+          "Number shows": 3,
+          "Place": "Chicago, Illinois",
+          "Sequence": 12,
+          "original long": -87.6297982,
+          "original to long": -83.0457538,
+          "to_city": "Detroit",
+          "to_lat": 42.331427,
+          "to_long": 276.9542462,
+          "to_place": "Detroit, Michigan",
+          "to_range": "09 June 2023 to 10 June 2023"
+        },
+        {
+          "City": "Detroit",
+          "City Range": "09 June 2023 to 10 June 2023",
+          "Latitude": 42.331427,
+          "Longitude": 276.9542462,
+          "Number shows": 2,
+          "Place": "Detroit, Michigan",
+          "Sequence": 13,
+          "original long": -83.0457538,
+          "original to long": -79.9958864,
+          "to_city": "Pittsburgh",
+          "to_lat": 40.4406248,
+          "to_long": 280.0041136,
+          "to_place": "Pittsburgh, Pennsylvania",
+          "to_range": "16 June 2023 to 17 June 2023"
+        },
+        {
+          "City": "Pittsburgh",
+          "City Range": "16 June 2023 to 17 June 2023",
+          "Latitude": 40.4406248,
+          "Longitude": 280.0041136,
+          "Number shows": 2,
+          "Place": "Pittsburgh, Pennsylvania",
+          "Sequence": 14,
+          "original long": -79.9958864,
+          "original to long": -93.2650108,
+          "to_city": "Minneapolis",
+          "to_lat": 44.977753,
+          "to_long": 266.7349892,
+          "to_place": "Minneapolis, Minnesota",
+          "to_range": "23 June 2023 to 24 June 2023"
+        },
+        {
+          "City": "Minneapolis",
+          "City Range": "23 June 2023 to 24 June 2023",
+          "Latitude": 44.977753,
+          "Longitude": 266.7349892,
+          "Number shows": 2,
+          "Place": "Minneapolis, Minnesota",
+          "Sequence": 15,
+          "original long": -93.2650108,
+          "original to long": -84.5120196,
+          "to_city": "Cincinnati",
+          "to_lat": 39.1031182,
+          "to_long": 275.4879804,
+          "to_place": "Cincinnati, Ohio",
+          "to_range": "30 June 2023 to 01 July 2023"
+        },
+        {
+          "City": "Cincinnati",
+          "City Range": "30 June 2023 to 01 July 2023",
+          "Latitude": 39.1031182,
+          "Longitude": 275.4879804,
+          "Number shows": 2,
+          "Place": "Cincinnati, Ohio",
+          "Sequence": 16,
+          "original long": -84.5120196,
+          "original to long": -94.5785667,
+          "to_city": "Kansas City",
+          "to_lat": 39.0997265,
+          "to_long": 265.4214333,
+          "to_place": "Kansas City, Missouri",
+          "to_range": "07 July 2023 to 08 July 2023"
+        },
+        {
+          "City": "Kansas City",
+          "City Range": "07 July 2023 to 08 July 2023",
+          "Latitude": 39.0997265,
+          "Longitude": 265.4214333,
+          "Number shows": 2,
+          "Place": "Kansas City, Missouri",
+          "Sequence": 17,
+          "original long": -94.5785667,
+          "original to long": -104.990251,
+          "to_city": "Denver",
+          "to_lat": 39.7392358,
+          "to_long": 255.009749,
+          "to_place": "Denver, Colorado",
+          "to_range": "14 July 2023 to 15 July 2023"
+        },
+        {
+          "City": "Denver",
+          "City Range": "14 July 2023 to 15 July 2023",
+          "Latitude": 39.7392358,
+          "Longitude": 255.009749,
+          "Number shows": 2,
+          "Place": "Denver, Colorado",
+          "Sequence": 18,
+          "original long": -104.990251,
+          "original to long": -122.3328481,
+          "to_city": "Seattle",
+          "to_lat": 47.6061389,
+          "to_long": 237.6671519,
+          "to_place": "Seattle, Washington",
+          "to_range": "22 July 2023 to 23 July 2023"
+        },
+        {
+          "City": "Seattle",
+          "City Range": "22 July 2023 to 23 July 2023",
+          "Latitude": 47.6061389,
+          "Longitude": 237.6671519,
+          "Number shows": 2,
+          "Place": "Seattle, Washington",
+          "Sequence": 19,
+          "original long": -122.3328481,
+          "original to long": -121.9552356,
+          "to_city": "Santa Clara",
+          "to_lat": 37.3541079,
+          "to_long": 238.0447644,
+          "to_place": "Santa Clara, California",
+          "to_range": "28 July 2023 to 29 July 2023"
+        },
+        {
+          "City": "Santa Clara",
+          "City Range": "28 July 2023 to 29 July 2023",
+          "Latitude": 37.3541079,
+          "Longitude": 238.0447644,
+          "Number shows": 2,
+          "Place": "Santa Clara, California",
+          "Sequence": 20,
+          "original long": -121.9552356,
+          "original to long": -118.242643,
+          "to_city": "Los Angeles",
+          "to_lat": 34.0549076,
+          "to_long": 241.757357,
+          "to_place": "Los Angeles, California",
+          "to_range": "03 August 2023 to 09 August 2023"
+        },
+        {
+          "City": "Los Angeles",
+          "City Range": "03 August 2023 to 09 August 2023",
+          "Latitude": 34.0549076,
+          "Longitude": 241.757357,
+          "Number shows": 6,
+          "Place": "Los Angeles, California",
+          "Sequence": 21,
+          "original long": -118.242643,
+          "original to long": -99.133208,
+          "to_city": "Mexico City",
+          "to_lat": 19.4326077,
+          "to_long": 260.866792,
+          "to_place": "Mexico City, Mexico",
+          "to_range": "24 August 2023 to 27 August 2023"
+        },
+        {
+          "City": "Mexico City",
+          "City Range": "24 August 2023 to 27 August 2023",
+          "Latitude": 19.4326077,
+          "Longitude": 260.866792,
+          "Number shows": 4,
+          "Place": "Mexico City, Mexico",
+          "Sequence": 22,
+          "original long": -99.133208,
+          "original to long": -58.3815591,
+          "to_city": "Buenos Aires",
+          "to_lat": -34.6036844,
+          "to_long": 301.6184409,
+          "to_place": "Buenos Aires, Argentina",
+          "to_range": "09 November 2023 to 12 November 2023"
+        },
+        {
+          "City": "Buenos Aires",
+          "City Range": "09 November 2023 to 12 November 2023",
+          "Latitude": -34.6036844,
+          "Longitude": 301.6184409,
+          "Number shows": 3,
+          "Place": "Buenos Aires, Argentina",
+          "Sequence": 23,
+          "original long": -58.3815591,
+          "original to long": -43.1728965,
+          "to_city": "Rio de Janeiro",
+          "to_lat": -22.9068467,
+          "to_long": 316.8271035,
+          "to_place": "Rio de Janeiro, Brazil",
+          "to_range": "17 November 2023 to 20 November 2023"
+        },
+        {
+          "City": "Rio de Janeiro",
+          "City Range": "17 November 2023 to 20 November 2023",
+          "Latitude": -22.9068467,
+          "Longitude": 316.8271035,
+          "Number shows": 3,
+          "Place": "Rio de Janeiro, Brazil",
+          "Sequence": 24,
+          "original long": -43.1728965,
+          "original to long": -46.6395571,
+          "to_city": "S\u00e3o Paulo",
+          "to_lat": -23.5557714,
+          "to_long": 313.3604429,
+          "to_place": "S\u00e3o Paulo, Brazil",
+          "to_range": "24 November 2023 to 26 November 2023"
+        },
+        {
+          "City": "S\u00e3o Paulo",
+          "City Range": "24 November 2023 to 26 November 2023",
+          "Latitude": -23.5557714,
+          "Longitude": 313.3604429,
+          "Number shows": 3,
+          "Place": "S\u00e3o Paulo, Brazil",
+          "Sequence": 25,
+          "original long": -46.6395571,
+          "original to long": 139.650027,
+          "to_city": "Tokyo",
+          "to_lat": 35.6764225,
+          "to_long": 139.650027,
+          "to_place": "Tokyo, Japan",
+          "to_range": "07 February 2024 to 10 February 2024"
+        },
+        {
+          "City": "Tokyo",
+          "City Range": "07 February 2024 to 10 February 2024",
+          "Latitude": 35.6764225,
+          "Longitude": 139.650027,
+          "Number shows": 4,
+          "Place": "Tokyo, Japan",
+          "Sequence": 26,
+          "original long": 139.650027,
+          "original to long": 144.9630576,
+          "to_city": "Melbourne",
+          "to_lat": -37.8136276,
+          "to_long": 144.9630576,
+          "to_place": "Melbourne, Australia",
+          "to_range": "16 February 2024 to 18 February 2024"
+        },
+        {
+          "City": "Melbourne",
+          "City Range": "16 February 2024 to 18 February 2024",
+          "Latitude": -37.8136276,
+          "Longitude": 144.9630576,
+          "Number shows": 3,
+          "Place": "Melbourne, Australia",
+          "Sequence": 27,
+          "original long": 144.9630576,
+          "original to long": 151.2092955,
+          "to_city": "Sydney",
+          "to_lat": -33.8688197,
+          "to_long": 151.2092955,
+          "to_place": "Sydney, Australia",
+          "to_range": "23 February 2024 to 26 February 2024"
+        },
+        {
+          "City": "Sydney",
+          "City Range": "23 February 2024 to 26 February 2024",
+          "Latitude": -33.8688197,
+          "Longitude": 151.2092955,
+          "Number shows": 4,
+          "Place": "Sydney, Australia",
+          "Sequence": 28,
+          "original long": 151.2092955,
+          "original to long": 103.819836,
+          "to_city": "Singapore",
+          "to_lat": 1.352083,
+          "to_long": 103.819836,
+          "to_place": "Singapore, Singapore",
+          "to_range": "02 March 2024 to 09 March 2024"
+        },
+        {
+          "City": "Singapore",
+          "City Range": "02 March 2024 to 09 March 2024",
+          "Latitude": 1.352083,
+          "Longitude": 103.819836,
+          "Number shows": 6,
+          "Place": "Singapore, Singapore",
+          "Sequence": 29,
+          "original long": 103.819836,
+          "original to long": 2.3513765,
+          "to_city": "Paris",
+          "to_lat": 48.8575475,
+          "to_long": 2.3513765,
+          "to_place": "Paris, France",
+          "to_range": "09 May 2024 to 12 May 2024"
+        },
+        {
+          "City": "Paris",
+          "City Range": "09 May 2024 to 12 May 2024",
+          "Latitude": 48.8575475,
+          "Longitude": 362.3513765,
+          "Number shows": 4,
+          "Place": "Paris, France",
+          "Sequence": 30,
+          "original long": 2.3513765,
+          "original to long": 18.0685808,
+          "to_city": "Stockholm",
+          "to_lat": 59.3293235,
+          "to_long": 18.0685808,
+          "to_place": "Stockholm, Sweden",
+          "to_range": "17 May 2024 to 19 May 2024"
+        },
+        {
+          "City": "Stockholm",
+          "City Range": "17 May 2024 to 19 May 2024",
+          "Latitude": 59.3293235,
+          "Longitude": 378.0685808,
+          "Number shows": 3,
+          "Place": "Stockholm, Sweden",
+          "Sequence": 31,
+          "original long": 18.0685808,
+          "original to long": -9.1393366,
+          "to_city": "Lisbon",
+          "to_lat": 38.7222524,
+          "to_long": 350.8606634,
+          "to_place": "Lisbon, Portugal",
+          "to_range": "24 May 2024 to 25 May 2024"
+        },
+        {
+          "City": "Lisbon",
+          "City Range": "24 May 2024 to 25 May 2024",
+          "Latitude": 38.7222524,
+          "Longitude": 350.8606634,
+          "Number shows": 2,
+          "Place": "Lisbon, Portugal",
+          "Sequence": 32,
+          "original long": -9.1393366,
+          "original to long": -3.7037902,
+          "to_city": "Madrid",
+          "to_lat": 40.4167754,
+          "to_long": 356.2962098,
+          "to_place": "Madrid, Spain",
+          "to_range": "29 May 2024 to 30 May 2024"
+        },
+        {
+          "City": "Madrid",
+          "City Range": "29 May 2024 to 30 May 2024",
+          "Latitude": 40.4167754,
+          "Longitude": 356.2962098,
+          "Number shows": 2,
+          "Place": "Madrid, Spain",
+          "Sequence": 33,
+          "original long": -3.7037902,
+          "original to long": 4.835659,
+          "to_city": "Lyon",
+          "to_lat": 45.764043,
+          "to_long": 364.835659,
+          "to_place": "Lyon, France",
+          "to_range": "02 June 2024 to 03 June 2024"
+        },
+        {
+          "City": "Lyon",
+          "City Range": "02 June 2024 to 03 June 2024",
+          "Latitude": 45.764043,
+          "Longitude": 364.835659,
+          "Number shows": 2,
+          "Place": "Lyon, France",
+          "Sequence": 34,
+          "original long": 4.835659,
+          "original to long": -3.188267,
+          "to_city": "Edinburgh",
+          "to_lat": 55.953252,
+          "to_long": 356.811733,
+          "to_place": "Edinburgh, United Kingdom",
+          "to_range": "07 June 2024 to 09 June 2024"
+        },
+        {
+          "City": "Edinburgh",
+          "City Range": "07 June 2024 to 09 June 2024",
+          "Latitude": 55.953252,
+          "Longitude": 356.811733,
+          "Number shows": 3,
+          "Place": "Edinburgh, United Kingdom",
+          "Sequence": 35,
+          "original long": -3.188267,
+          "original to long": -2.9915726,
+          "to_city": "Liverpool",
+          "to_lat": 53.4083714,
+          "to_long": 357.0084274,
+          "to_place": "Liverpool, United Kingdom",
+          "to_range": "13 June 2024 to 15 June 2024"
+        },
+        {
+          "City": "Liverpool",
+          "City Range": "13 June 2024 to 15 June 2024",
+          "Latitude": 53.4083714,
+          "Longitude": 357.0084274,
+          "Number shows": 3,
+          "Place": "Liverpool, United Kingdom",
+          "Sequence": 36,
+          "original long": -2.9915726,
+          "original to long": -3.1680962,
+          "to_city": "Cardiff",
+          "to_lat": 51.483707,
+          "to_long": 356.8319038,
+          "to_place": "Cardiff, United Kingdom",
+          "to_range": "18 June 2024 to 18 June 2024"
+        },
+        {
+          "City": "Cardiff",
+          "City Range": "18 June 2024 to 18 June 2024",
+          "Latitude": 51.483707,
+          "Longitude": 356.8319038,
+          "Number shows": 1,
+          "Place": "Cardiff, United Kingdom",
+          "Sequence": 37,
+          "original long": -3.1680962,
+          "original to long": -0.1275862,
+          "to_city": "London",
+          "to_lat": 51.5072178,
+          "to_long": 359.8724138,
+          "to_place": "London, United Kingdom",
+          "to_range": "21 June 2024 to 20 August 2024"
+        },
+        {
+          "City": "London",
+          "City Range": "21 June 2024 to 20 August 2024",
+          "Latitude": 51.5072178,
+          "Longitude": 359.8724138,
+          "Number shows": 6,
+          "Place": "London, United Kingdom",
+          "Sequence": 38,
+          "original long": -0.1275862,
+          "original to long": -6.2603097,
+          "to_city": "Dublin",
+          "to_lat": 53.3498053,
+          "to_long": 353.7396903,
+          "to_place": "Dublin, Ireland",
+          "to_range": "28 June 2024 to 30 June 2024"
+        },
+        {
+          "City": "Dublin",
+          "City Range": "28 June 2024 to 30 June 2024",
+          "Latitude": 53.3498053,
+          "Longitude": 353.7396903,
+          "Number shows": 3,
+          "Place": "Dublin, Ireland",
+          "Sequence": 39,
+          "original long": -6.2603097,
+          "original to long": 4.9041389,
+          "to_city": "Amsterdam",
+          "to_lat": 52.3675734,
+          "to_long": 364.9041389,
+          "to_place": "Amsterdam, Netherlands",
+          "to_range": "04 July 2024 to 06 July 2024"
+        },
+        {
+          "City": "Amsterdam",
+          "City Range": "04 July 2024 to 06 July 2024",
+          "Latitude": 52.3675734,
+          "Longitude": 364.9041389,
+          "Number shows": 3,
+          "Place": "Amsterdam, Netherlands",
+          "Sequence": 40,
+          "original long": 4.9041389,
+          "original to long": 8.541694,
+          "to_city": "Z\u00fcrich",
+          "to_lat": 47.3768866,
+          "to_long": 368.541694,
+          "to_place": "Z\u00fcrich, Switzerland",
+          "to_range": "09 July 2024 to 10 July 2024"
+        },
+        {
+          "City": "Z\u00fcrich",
+          "City Range": "09 July 2024 to 10 July 2024",
+          "Latitude": 47.3768866,
+          "Longitude": 368.541694,
+          "Number shows": 2,
+          "Place": "Z\u00fcrich, Switzerland",
+          "Sequence": 41,
+          "original long": 8.541694,
+          "original to long": 9.1824027,
+          "to_city": "Milan",
+          "to_lat": 45.468503,
+          "to_long": 369.1824027,
+          "to_place": "Milan, Italy",
+          "to_range": "13 July 2024 to 14 July 2024"
+        },
+        {
+          "City": "Milan",
+          "City Range": "13 July 2024 to 14 July 2024",
+          "Latitude": 45.468503,
+          "Longitude": 369.1824027,
+          "Number shows": 2,
+          "Place": "Milan, Italy",
+          "Sequence": 42,
+          "original long": 9.1824027,
+          "original to long": 7.0838411,
+          "to_city": "Gelsenkirchen",
+          "to_lat": 51.5187651,
+          "to_long": 367.0838411,
+          "to_place": "Gelsenkirchen, Germany",
+          "to_range": "17 July 2024 to 19 July 2024"
+        },
+        {
+          "City": "Gelsenkirchen",
+          "City Range": "17 July 2024 to 19 July 2024",
+          "Latitude": 51.5187651,
+          "Longitude": 367.0838411,
+          "Number shows": 3,
+          "Place": "Gelsenkirchen, Germany",
+          "Sequence": 43,
+          "original long": 7.0838411,
+          "original to long": 9.9871703,
+          "to_city": "Hamburg",
+          "to_lat": 53.5488282,
+          "to_long": 369.9871703,
+          "to_place": "Hamburg, Germany",
+          "to_range": "23 July 2024 to 24 July 2024"
+        },
+        {
+          "City": "Hamburg",
+          "City Range": "23 July 2024 to 24 July 2024",
+          "Latitude": 53.5488282,
+          "Longitude": 369.9871703,
+          "Number shows": 2,
+          "Place": "Hamburg, Germany",
+          "Sequence": 44,
+          "original long": 9.9871703,
+          "original to long": 11.5819806,
+          "to_city": "Munich",
+          "to_lat": 48.1351253,
+          "to_long": 371.5819806,
+          "to_place": "Munich, Germany",
+          "to_range": "27 July 2024 to 28 July 2024"
+        },
+        {
+          "City": "Munich",
+          "City Range": "27 July 2024 to 28 July 2024",
+          "Latitude": 48.1351253,
+          "Longitude": 371.5819806,
+          "Number shows": 2,
+          "Place": "Munich, Germany",
+          "Sequence": 45,
+          "original long": 11.5819806,
+          "original to long": 21.0122287,
+          "to_city": "Warsaw",
+          "to_lat": 52.2296756,
+          "to_long": 381.0122287,
+          "to_place": "Warsaw, Poland",
+          "to_range": "01 August 2024 to 03 August 2024"
+        },
+        {
+          "City": "Warsaw",
+          "City Range": "01 August 2024 to 03 August 2024",
+          "Latitude": 52.2296756,
+          "Longitude": 381.0122287,
+          "Number shows": 3,
+          "Place": "Warsaw, Poland",
+          "Sequence": 46,
+          "original long": 21.0122287,
+          "original to long": 16.3713095,
+          "to_city": "Vienna",
+          "to_lat": 48.2080696,
+          "to_long": 376.3713095,
+          "to_place": "Vienna, Austria",
+          "to_range": "08 August 2024 to 10 August 2024"
+        },
+        {
+          "City": "Vienna",
+          "City Range": "08 August 2024 to 10 August 2024",
+          "Latitude": 48.2080696,
+          "Longitude": 376.3713095,
+          "Number shows": 3,
+          "Place": "Vienna, Austria",
+          "Sequence": 47,
+          "original long": 16.3713095,
+          "original to long": -0.1275862,
+          "to_city": "London",
+          "to_lat": 51.5072178,
+          "to_long": 359.8724138,
+          "to_place": "London, United Kingdom",
+          "to_range": "21 June 2024 to 20 August 2024"
+        },
+        {
+          "City": "London",
+          "City Range": "21 June 2024 to 20 August 2024",
+          "Latitude": 51.5072178,
+          "Longitude": 359.8724138,
+          "Number shows": 6,
+          "Place": "London, United Kingdom",
+          "Sequence": 48,
+          "original long": -0.1275862,
+          "original to long": -80.1917902,
+          "to_city": "Miami",
+          "to_lat": 25.7616798,
+          "to_long": 279.8082098,
+          "to_place": "Miami, Florida",
+          "to_range": "18 October 2024 to 20 October 2024"
+        },
+        {
+          "City": "Miami",
+          "City Range": "18 October 2024 to 20 October 2024",
+          "Latitude": 25.7616798,
+          "Longitude": 279.8082098,
+          "Number shows": 3,
+          "Place": "Miami, Florida",
+          "Sequence": 49,
+          "original long": -80.1917902,
+          "original to long": -90.0715323,
+          "to_city": "New Orleans",
+          "to_lat": 29.9510658,
+          "to_long": 269.9284677,
+          "to_place": "New Orleans, Louisiana",
+          "to_range": "25 October 2024 to 27 October 2024"
+        },
+        {
+          "City": "New Orleans",
+          "City Range": "25 October 2024 to 27 October 2024",
+          "Latitude": 29.9510658,
+          "Longitude": 269.9284677,
+          "Number shows": 3,
+          "Place": "New Orleans, Louisiana",
+          "Sequence": 50,
+          "original long": -90.0715323,
+          "original to long": -86.158018,
+          "to_city": "Indianapolis",
+          "to_lat": 39.76909,
+          "to_long": 273.841982,
+          "to_place": "Indianapolis, Indiana",
+          "to_range": "01 November 2024 to 03 November 2024"
+        },
+        {
+          "City": "Indianapolis",
+          "City Range": "01 November 2024 to 03 November 2024",
+          "Latitude": 39.76909,
+          "Longitude": 273.841982,
+          "Number shows": 3,
+          "Place": "Indianapolis, Indiana",
+          "Sequence": 51,
+          "original long": -86.158018,
+          "original to long": -79.3831843,
+          "to_city": "Toronto",
+          "to_lat": 43.653226,
+          "to_long": 280.6168157,
+          "to_place": "Toronto, Canada",
+          "to_range": "14 November 2024 to 23 November 2024"
+        },
+        {
+          "City": "Toronto",
+          "City Range": "14 November 2024 to 23 November 2024",
+          "Latitude": 43.653226,
+          "Longitude": 280.6168157,
+          "Number shows": 6,
+          "Place": "Toronto, Canada",
+          "Sequence": 52,
+          "original long": -79.3831843,
+          "original to long": -123.1207375,
+          "to_city": "Vancouver",
+          "to_lat": 49.2827291,
+          "to_long": 236.8792625,
+          "to_place": "Vancouver, Canada",
+          "to_range": "6 December 2024 to 8 December 2024"
+        }
+      ],
+      "getSourceColor": [
+        82,
+        28,
+        158
+      ],
+      "getSourcePosition": "@@=[Longitude, Latitude]",
+      "getTargetColor": [
+        23,
+        138,
+        124
+      ],
+      "getTargetPosition": "@@=[to_long, to_lat]",
+      "getTilt": 15,
+      "getWidth": "@@=5",
+      "id": "a677ec70-6e7c-45a2-8503-26b529b7b042",
+      "pickable": true,
+      "wrapLongitude": true
+    }
+  ],
+  "mapProvider": "carto",
+  "mapStyle": "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json",
+  "views": [
+    {
+      "@@type": "MapView",
+      "controller": true
+    }
+  ]
+};
+    const tooltip = {'html': 'Leg {Sequence}/52:<br />from {Place} (purple)<br />to {to_place} (green)<br /><b>{to_city} tour dates:</b>{to_range}'};
+    const customLibraries = null;
+    const configuration = null;
+
+    const deckInstance = createDeck({
+                  container,
+      jsonInput,
+      tooltip,
+      customLibraries,
+      configuration
+    });
+
+  </script>
+</html>
